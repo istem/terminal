@@ -51,7 +51,7 @@ function openTerminal ()
 
 	$( container ).classList.remove ( 'hidden' );
 	
-	Registry.path.root = '/terminal';
+	Registry.path.root = './terminal';
 
 	TRMNL = new Terminal ( "#shell", SETTINGS.TERM_INIT, closeTerminal );
 	TRMNL.clickclack = true;
