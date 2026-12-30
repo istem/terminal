@@ -14,6 +14,8 @@ PgDn для навигации по содержимому.
 
 ![Скриншот](https://github.com/istem/terminal/blob/main/screenshot.jpg?raw=true)
 
+[Потыкать его можно вот здесь](https://istem.github.io/terminal/)
+
 ## Описание
 
 Терминал представляет из себя TUI/CLI web-интерфейс для работы пользователей с
