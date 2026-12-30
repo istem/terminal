@@ -14,6 +14,8 @@ The Terminal looks like:
 
 ![Screenshot](https://github.com/istem/terminal/blob/main/screenshot.jpg?raw=true)
 
+[You can try it here](https://istem.github.io/terminal/)
+
 ## Description
 
 The Terminal is a TUI/CLI-style web interface designed for users who prefer the
