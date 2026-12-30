@@ -324,22 +324,6 @@ class Terminal
 		{
 			this.fakeKeydown ( 'Delete' );
 		}
-//		// для event === input
-//		// Android = автозамена
-//		//if ( !isblocked ) {prevText = editor.textContent; return;}
-//		const currentText = editor.textContent;
-//		if ( currentText.length > prevText.length )
-//		{
-//			const added = currentText.slice(prevText.length);
-//			for ( const char of added )
-//			{
-//				this.fakeKeydown ( char );
-//			}
-//		}
-//		else if ( currentText.length < prevText.length )
-//		{
-//			this.fakeKeydown ( 'Backspace' );
-//		}
 	}
 	
 	fakeKeydown ( char )
