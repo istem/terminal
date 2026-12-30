@@ -10,13 +10,15 @@ Terms and Definitions:
 * "Command" / "Program" - a JS-based user interface component.
 * "Command Schema" - the contract and format specification for a component.
 
-## Description
+The Terminal looks like:
 
 ![Screenshot](https://github.com/istem/terminal/blob/main/screenshot.jpg?raw=true)
 
+## Description
+
 The Terminal is a TUI/CLI-style web interface designed for users who prefer the
 good old-fashioned keyboard. It’s for those tired of clicking a mouse through
-endless landing pages, icons, and drop-down menus—people who miss the tactile
+endless landing pages, icons, and drop-down menus, people who miss the tactile
 experience of pressing physical keys with their own fingers and reading plain,
 straight forward text. In essence, the Terminal serves as a platform for hosting
 various interactive tools within a unified command-line interface.
