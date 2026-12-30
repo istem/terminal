@@ -240,10 +240,10 @@ TRMNL = null;
 ```
 
 Для активации второго Терминала с другой сессией следует переназначить его
-свойство `name` и назначить новый html-элемент:
+свойство `NAME` и назначить новый html-элемент:
 
 ```js
-Terminal.name = 'New Session';
+Terminal.NAME = 'New Session';
 TRMNL2 = new Terminal ( "#shell-2", '', closeCallback2 );
 ```
 
