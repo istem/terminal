@@ -244,10 +244,10 @@ TRMNL = null;
 ```
 
 To activate a second Terminal instance for a different session, you should
-reassign its `name` property and specify a new HTML element:
+reassign its `NAME` property and specify a new HTML element:
 
 ```js
-Terminal.name = 'New Session';
+Terminal.NAME = 'New Session';
 TRMNL2 = new Terminal ( "#shell-2", '', closeCallback2 );
 ```
 
