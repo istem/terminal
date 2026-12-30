@@ -1,6 +1,5 @@
 # Introduction
 
-
 In the reading of this Terminal guide ~~no animals were harmed~~
 use the Q and A keys to navigate the menus, and the arrow keys Home, End, PgUp,
 and PgDn to navigate through content.
@@ -12,6 +11,8 @@ Terms and Definitions:
 * "Command Schema" - the contract and format specification for a component.
 
 ## Description
+
+![Screenshot](https://github.com/istem/terminal/blob/main/screenshot.jpg?raw=true)
 
 The Terminal is a TUI/CLI-style web interface designed for users who prefer the
 good old-fashioned keyboard. It’s for those tired of clicking a mouse through
