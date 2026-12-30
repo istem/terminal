@@ -980,7 +980,7 @@ Registry.put ( class Std_Data
 				
 				options.body = form;
 			}
-			else //if ( options.method === 'GET' ) // проверить заголовок? хуй знает бляттттт
+			else //if ( options.method === 'GET' ) // todo: check header?
 			{
 				options.body = new URLSearchParams ( form );
 			}
@@ -1091,7 +1091,7 @@ Registry.put ( class Std_Data
 		{
 			try
 			{
-				// Для UTF-16 проверяем только если есть BOM, иначе он прочитает любой набор байтов как иероглифы
+				// for UTF-16 check if BOM exists, else will reading any bytes as hieroglyphes
 				if ( enc.startsWith ( 'utf-16' ) && ! hasUtf16Bom )
 				{
 					continue;
