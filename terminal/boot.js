@@ -8,7 +8,7 @@ if ( typeof Registry !== 'function' )
 }
 
 // Path to Terminal core js
-Registry.path.root = '/terminal';      // './terminal';
+Registry.path.root = './terminal';      // './terminal';
 
 // Other paths (optional)
 //Registry.path.command = '/commands'; // './terminal/commands';
