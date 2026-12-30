@@ -1,0 +1,911 @@
+
+/* 
+    Created on : 4.12.2026 г., 3:44:55
+    Author     : me
+*/
+
+/*** User Preferences *********************************************************/
+
+div.terminal {
+	/*max-width: 640px;*/
+	width: 640px;
+	height: 480px;
+	clear: both;
+	margin: 0 auto;
+
+	border: 1px solid #333;
+	border-radius: 5px;
+	box-shadow: 0 0 10px rgba(0,0,0,.4);
+}
+div.terminal.fixed {
+	width: 640px;
+	left: 80px;
+	top: auto;
+	bottom: 70px;
+}
+div.terminal pre {
+	font-family: ui-monospace, 'Fira Code', 'SF Mono', 'Menlo', 'Consolas', monospace;
+	font-size: 11px;
+	line-height: 18px;
+	padding: 5px 10px;
+	border-radius: 5px;
+}
+
+/*** / User Preferences *******************************************************/
+
+
+/*** Terminal *****************************************************************/
+
+terminal {
+	--name-clr: #f6f;
+	--exec-prompt-ps-clr: #0f0;
+	--ps-error-clr : #f22;
+	--stdin-clr: #fff;
+	--stdout-clr: #fff;
+	--stdout-clr-inv: #444;
+}
+
+terminal {
+	tab-size: 4;
+	margin: 0;
+	cursor: text;
+	height: 100%;
+	width: 100%;
+}
+
+name {
+	color: var(--name-clr);
+}
+
+exec, prompt, ps {
+	color: var(--exec-prompt-ps-clr);
+}
+
+name, exec, ps {
+	margin-right: 6px;
+}
+
+prompt {
+	display: flex;
+}
+
+ps {
+	display: inline-block;
+	transition-duration: .3s;
+}
+
+ps.error {
+	color: var(--ps-error-clr);
+}
+
+line {
+	position: relative;
+	display: inline-block;
+	min-width: 1ch;
+}
+
+terminal.output line {
+	height: 1px;
+	overflow: hidden;
+	color: var(--stdout-clr-inv);
+}	
+
+stdin {
+	outline: none;
+	white-space: pre-wrap;
+	word-break: break-all;
+	display: inline-block;
+	min-height: 1.2em;
+	min-width: 1px;
+	tab-size: 4;
+	letter-spacing: 0;
+	word-spacing: 0;
+	caret-color: transparent;
+	color: var(--stdin-clr);
+}
+
+stdout {
+	color: var(--stdout-clr);
+	word-break: break-all;
+	white-space: pre-wrap;
+	font-variant-emoji: text;
+	unicode-bidi: isolate;
+}
+
+cursor {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: .6em;
+	height: 1.2em;
+	background: #fff;
+	pointer-events: none;
+	box-sizing: border-box;
+	mix-blend-mode: difference;
+	animation: blink 1s step-end infinite;
+}
+
+terminal.blur cursor {
+	border: 1px solid #fff;
+	background: transparent;
+	animation: none;
+}
+
+terminal.busy cursor {
+	background: transparent;
+	animation: none;
+}
+
+@keyframes blink {
+	50% { opacity: 0; }
+}
+terminal esc-i {
+	font-style: italic;
+}
+terminal esc-u {
+	text-decoration: underline;
+}
+terminal esc-v {
+	background-color: var(--stdout-clr);
+	color: var(--stdout-clr-inv);
+}
+terminal esc-b {
+	font-weight: 800;
+	text-shadow: 0.1px 0 0 currentColor, -0.1px 0 0 currentColor;
+	text-shadow: 0.1px 0 0 rgba(var(--stdout-clr), 0.5), -0.1px 0 0 rgba(var(--stdout-clr), 0.5);
+}
+terminal esc-s {
+	text-decoration: line-through;
+}
+terminal esc-d {
+	opacity: .7;
+}
+terminal esc-f {
+	outline-width: 1px;
+	outline-style: solid;
+}
+terminal sup, terminal sub {
+	display: inline-block;
+	line-height: 0;
+	font-size: 1em;
+	transform: scale(0.7);
+}
+terminal sup {
+	vertical-align: super;
+}
+terminal sub {
+	vertical-align: sub;
+}
+terminal esc-emj, terminal esc-sym {
+	display: inline-flex;
+	justify-content: flex-start;
+	align-items: center;
+	height: 1.2em;
+	height: 1lh;
+	line-height: 1;
+	overflow: hidden;
+	box-sizing: border-box;
+}
+terminal esc-emj {
+	width: 2ch;
+	/*width: calc(2ch - 0.35px);*/
+	white-space: nowrap;
+	vertical-align: middle;
+	font-variant-emoji: emoji;
+}
+terminal esc-sym {
+	width: 1ch;
+	vertical-align: middle;
+}
+terminal esc-emj:empty, terminal esc-sym:empty {
+	display: none;
+}
+
+@media (prefers-color-scheme: light) {
+	terminal {
+		--name-clr: #90d;
+		--exec-prompt-ps-clr: #690;
+		--ps-error-clr : #000;
+		--stdin-clr: #444;
+		--stdout-clr: #444;
+		--stdout-clr-inv: #ddd;
+	}
+	exec, ps {
+		text-shadow: 0 0 1px rgba(0,0,0,.8);
+	}
+	cursor {
+		opacity: .7;
+	}
+	terminal.blur cursor {
+		border-color: #fff;
+		filter: blur(.4px);
+	}
+	terminal esc-v {
+		font-weight: normal;
+	}
+	terminal esc-b {
+		text-shadow: 0.1px 0 0 currentColor, -0.1px 0 0 currentColor;
+	}
+}
+
+
+/*** / Terminal ***************************************************************/
+
+
+/*** Wrapper ******************************************************************/
+
+div.terminal {
+	--wterm-back-clr: #000;
+	--wterm-clr: #fff;
+	
+	--wterm-gr-def-1: #1a1a1a;
+	--wterm-gr-def-2: #0a0a0a;
+	--wterm-gr-def-3: #000;
+}
+
+div.terminal {
+	background: var(--wterm-back-clr);
+	background: radial-gradient(circle at 70% 35%, var(--wterm-gr-def-1) 0%, var(--wterm-gr-def-2) 55%, var(--wterm-gr-def-3) 100%);
+	color: var(--wterm-clr);
+	
+	position: relative;
+	box-sizing: border-box;
+}
+
+div.terminal.hidden {
+	display: none;
+}
+
+div.terminal.fixed {
+	position: fixed;
+	z-index: 100;
+}
+
+@media (max-width: 640px), (max-height: 640px) {
+	div.terminal {
+		height: calc(100% - 140px);
+	}
+	div.terminal.fixed {
+		top: auto;
+		left: 0;
+		bottom: 0;
+		width: 100%;
+		min-height: 100px;
+	}
+}
+@media (max-height: 640px) and (min-width: 641px) {
+	div.terminal.fixed {
+		left: 80px;
+	}
+}
+
+div.terminal pre {
+	margin: 0;
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	outline: none;
+	box-sizing: border-box;
+	overflow: hidden;
+	scrollbar-gutter: stable;
+}
+
+div.terminal pre:hover {
+	overflow: auto;
+	overflow-x: hidden;
+}
+div.terminal pre::-webkit-scrollbar {
+	width: 3px;
+}
+div.terminal pre::-webkit-scrollbar-thumb {
+	background-color: transparent;
+	width: 3px;
+}
+div.terminal pre:hover::-webkit-scrollbar-thumb {
+	background-color: rgba(128,128,128,.3);
+}
+
+@media (prefers-color-scheme: light) {
+	div.terminal {
+		--wterm-back-clr: #eee;
+		--wterm-clr: #222;
+		
+		--wterm-gr-def-1: #eaeaea;
+		--wterm-gr-def-2: #e0e0e0;
+		--wterm-gr-def-3: #ccc;
+	}
+
+	div.terminal pre {
+		font-weight: bold;
+	}
+}
+
+
+/*** / Wrapper ****************************************************************/
+
+
+/*** Effects ******************************************************************/
+
+div.terminal.power {
+	--wterm-gr-1: #2a2a2a;
+	--wterm-gr-2: #222;
+	--wterm-gr-3: #222;
+	
+	--wterm-sh-1: rgba( 51, 255, 51, .7);
+	--wterm-sh-2: rgba( 255, 0, 0, .5);
+	--wterm-sh-3: rgba( 0, 255, 255, .5);
+}
+
+div.terminal terminal {
+	transition: opacity .1s ease-in, background 3s;
+	opacity: 0;
+	visibility: hidden;
+}
+
+div.terminal.power terminal {
+	transition: opacity 3s ease-out, background 3s;
+	opacity: 1;
+	visibility: visible;
+}
+
+div.terminal.power::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: repeating-linear-gradient(
+		0deg,
+		rgba(0,0,0,.2) 0px,
+		rgba(0,0,0,.2) 1px,
+		transparent 1px,
+		transparent 3px
+	);
+	pointer-events: none;
+}
+
+div.terminal.power::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 100%;
+	background: linear-gradient(
+		to bottom,
+		transparent 0%,
+		rgba(0,25,0,.03) 10%,
+		rgba(0,0,0,.08) 15%,
+		rgba(0,25,0,.03) 20%,
+		rgba(0,25,0,.03) 40%,
+		rgba(0,0,0,.08) 45%,
+		rgba(0,25,0,.03) 60%,
+		rgba(0,25,0,.03) 70%,
+		rgba(0,0,0,.08) 75%,
+		rgba(0,25,0,.03) 80%,
+		transparent 100%
+	);
+	pointer-events: none;
+	opacity: 1;
+	z-index: 1;
+}
+
+div.terminal pre::before {
+	content: "= TERMINAL =\A standby mode";
+	position: absolute;
+	position: -webkit-sticky;
+	position: sticky;
+	display: block;
+	text-align: center;
+	letter-spacing: 2px;
+	font-style: italic;
+	white-space: pre-wrap;
+	width: 100%;
+	left: 0;
+	top: 30%;
+	box-sizing: border-box;
+	font-size: 11px;
+	
+	background: linear-gradient(to bottom, #ccc 1.5em, #000 1em);
+	text-shadow:
+		0 0 5px rgba( 51, 255, 51, .7),
+		-1px 0 1px rgba( 255, 0, 0, .5),
+		1px 0 1px rgba( 0, 255, 255, .5);
+
+	background-clip: text;
+	color: transparent;
+	text-fill-color: transparent;
+	-webkit-text-fill-color: transparent;
+	-moz-text-fill-color: transparent;
+
+	pointer-events: none;
+}
+
+div.terminal.power pre::before {
+	display: none;
+}
+
+div.terminal.power pre {
+	box-shadow: inset 0 0 80px rgba(0,0,0,.8);
+	background: radial-gradient(circle at 75% 35%, var(--wterm-gr-1) 0%, var(--wterm-gr-2) 55%, var(--wterm-gr-3) 100%);
+	text-shadow: 0 0 5px var(--wterm-sh-1), -1px 0 1px var(--wterm-sh-2), 1px 0 1px var(--wterm-sh-3);
+}
+
+@media (prefers-color-scheme: light) {
+	div.terminal.power {
+		--wterm-gr-1: #eee;
+		--wterm-gr-2: #ddd;
+		--wterm-gr-3: #ccc;
+		
+		--wterm-sh-1: rgba( 255, 255, 255, .7);
+		--wterm-sh-2: rgba( 255, 255, 255, .4);
+		--wterm-sh-3: rgba( 0, 0, 0, .3);
+	}
+	div.terminal.power pre {
+		box-shadow: inset 0 0 60px rgba(0,0,0,.2);
+	}
+	div.terminal.power::after {
+		opacity:.2;
+	}
+	div.terminal.power::before {
+		opacity:.4;
+		background: linear-gradient(
+			to bottom,
+			transparent 0%,
+			rgba(0,25,0,.03) 10%,
+			rgba(0,0,0,.08) 15%,
+			rgba(0,25,0,.03) 20%,
+			rgba(0,25,0,.03) 40%,
+			rgba(0,0,0,.08) 45%,
+			rgba(0,25,0,.03) 60%,
+			rgba(0,25,0,.03) 80%,
+			rgba(0,0,0,.08) 85%,
+			rgba(0,25,0,.03) 90%,
+			transparent 100%
+		);
+	}
+	div.terminal pre::before {	
+		font-weight: bold;
+		background: linear-gradient(to bottom, #000 1.5em, #999 1em);
+		text-shadow:
+			0 0 5px rgba( 255, 255, 255, .7),
+			-1px 0 1px rgba( 255, 255, 255, .4),
+			1px 0 1px rgba( 0, 0, 0, .3);
+
+		background-clip: text;
+		color: transparent;
+		-webkit-text-fill-color: transparent;
+	}
+}
+
+/*** / Effects ****************************************************************/
+
+
+/*** Animations ***************************************************************/
+
+:root {
+	--phosphor-shadow-1: rgba(51,255,51,.65);
+	--phosphor-shadow-2: rgba(51,255,51,1);
+	--phosphor-shadow-3: rgba(51,255,51,.8);
+}
+
+div.terminal.eff::before {
+	transition: opacity 1.5s, transform 2s;
+	will-change: transform, opacity, height;
+	animation: scanline-roll 11s ease-in-out 2 alternate;
+}
+div.terminal.eff pre {
+	/*                          durt  dely rept                               */
+	animation: phosphor-flicker 0.15s 0.5s 50;
+}
+
+@keyframes phosphor-flicker {
+	0%   { opacity: .90; text-shadow: 0 0 4px var(--phosphor-shadow-1); }
+	25%  { opacity: .95; text-shadow: 0 0 4px var(--phosphor-shadow-1); }
+	50%  { opacity: .99; text-shadow: 0 0 6px var(--phosphor-shadow-2); }
+	75%  { opacity: .96; text-shadow: 0 0 6px var(--phosphor-shadow-3); }
+	100% { opacity: 1; }
+}
+
+@keyframes scanline-roll {
+	0%   { height: 100%; opacity: 0; }
+	15%  { opacity: 0.4; }
+	50%  { opacity: 0.2; }
+	75%  { opacity: 0.3; }
+	95%  { opacity: 0;   }
+	100% { opacity: 0; height: 0; }
+}
+
+/*@media (prefers-reduced-motion: reduce) {
+	div.terminal.eff pre {
+		animation: none;
+	}
+}*/
+
+@media (prefers-color-scheme: light) {
+	:root {
+		--phosphor-shadow-1: rgba(255,255,255,1);
+		--phosphor-shadow-2: rgba(255,255,255,1);
+		--phosphor-shadow-3: rgba(255,255,255,1);
+	}
+}
+
+/*** / Animations *************************************************************/
+
+
+/*** Disabling Effects ********************************************************/
+
+div.terminal.clear::before, div.terminal.clear pre {
+	animation: none;
+}
+div.terminal.clear::before, div.terminal.clear::after {
+	display: none;
+}
+div.terminal.clear pre {
+	box-shadow: none;
+	background: none;
+	text-shadow: none;
+}
+
+/*** / Disabling Effects ******************************************************/
+
+
+/*** Power ON *****************************************************************/
+
+.power-btn {
+	--pwr-clr: #444;
+	--pwr-brd: #333;
+	--pwr-bsh-1: rgba(0, 0, 0, 0.3);
+	--pwr-bsh-2: rgba(0, 0, 0, 0.3);
+
+	--pwr-bg-1: #222;
+	--pwr-bg-2: #111;
+
+	--pwr-tsh-hov: rgba(0, 0, 0, 0.3);
+	--pwr-clr-hov: #454;
+
+	--pwr-bash-1: rgba(0, 0, 0, 0.4);
+	--pwr-bash-2: rgba(0, 0, 0, 0.4);
+
+	--pwr-tash: rgba(0, 0, 0, 0.5);
+	--pwr-ba-on: #494;
+
+	--pwr-led-off: #252b25;
+	--pwr-led-brd-off: #0e110e;
+	--pwr-led-bsh-off: rgba(0, 0, 0, 0.9);
+	
+	--pwr-led-on: #4af626;
+	--pwr-led-bs-on-1: #4af626;
+	--pwr-led-bs-on-2: #4af626;
+	--pwr-led-bs-on-3: rgba(0, 0, 0, 0.4);  
+}
+
+.power-btn {
+	position: absolute;
+	z-index: 100;
+	bottom: -28px;
+	right: 1px;
+	width: 70px;
+
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 7px 14px;
+
+	font-family: 'Courier New', monospace;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	color: var(--pwr-clr);
+
+	border: 1px solid var(--pwr-brd);
+	border-top: none;
+	border-radius: 0 0 4px 4px;
+
+	background: linear-gradient(180deg, var(--pwr-bg-1) 0%, var(--pwr-bg-2) 100%);
+	box-shadow:
+		3px 3px 10px var(--pwr-bsh-1),
+		inset 0 3px 3px var(--pwr-bsh-2)
+	;
+	
+	transform-style: preserve-3d;
+	transition: transform 0.02s easy, box-shadow 0.7s ease, color 0.2s ease, border-color 0.2s ease;
+
+	outline: none;
+	user-select: none;
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+	-webkit-user-select: none;
+	
+	transform: perspective(4cm) rotateX(5deg) translate3d(0, 0px, 3px);
+}
+
+.power-btn:hover {
+	text-shadow: 0 -1px 2px var(--pwr-tsh-hov);
+	color: var(--pwr-clr-hov);
+}
+
+.power-btn:active, .power-btn.active:active {
+	opacity: .9;
+	box-shadow:
+		0 -5px 10px var(--pwr-bash-1),
+		inset 0 3px 3px var(--pwr-bash-2)
+	;
+
+	transform: perspective(4cm) rotateX(-15deg) translate3d(0, 0px, -3px);
+}
+
+.power-btn.active {
+	color: var(--pwr-ba-on);
+	box-shadow:
+		0 -5px 10px var(--pwr-bash-1),
+		inset 0 3px 3px var(--pwr-bash-2)
+	;
+	text-shadow: 0 -1px 2px var(--pwr-tash);
+	
+	transform: perspective(4cm) rotateX(0deg) translate3d(0, 0px, 3px);
+}
+
+.power-btn .led {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	
+	background: var(--pwr-led-off);
+	border: 1px solid var(--pwr-led-brd-off);
+	box-shadow: inset 0 1px 2px var(--pwr-led-bsh-off);
+	
+	transition: background 0.2s ease, box-shadow 0.2s ease;
+	float: left;
+}
+
+.power-btn.active .led {	
+	background: var(--pwr-led-on);
+	box-shadow:
+		0 0 1px var(--pwr-led-bs-on-1),
+		0 0 10px var(--pwr-led-bs-on-2),
+		inset 0 1px 1px var(--pwr-led-bs-on-3)
+	;
+}
+
+.power-btn .glyph {
+	line-height: 1;
+	padding-top: 2px;
+	padding-left: 10px; 
+}
+.power-btn .txt {
+	line-height: 1;
+	padding-top: 2px;
+}
+
+.power-btn:focus-visible {
+	outline: 1px dashed var(--pwr-ba-on);
+	outline-offset: 3px;
+}
+
+@media (prefers-color-scheme: light) {
+	.power-btn {
+		--pwr-clr: #eee; /*#5c584f;*/
+		--pwr-brd: #333;
+		--pwr-bsh-1: rgba(0, 0, 0, 0.2);
+		--pwr-bsh-2: rgba(0, 0, 0, 0.2);
+
+		--pwr-bg-1: #aaa;
+		--pwr-bg-2: #ccc;
+
+		--pwr-tsh-hov: rgba(255, 255, 255, 0.3);
+		--pwr-clr-hov: #eee;/*#5c584f;*/
+
+		--pwr-bash-1: rgba(0, 0, 0, 0.2);
+		--pwr-bash-2: rgba(0, 0, 0, 0.4);
+		--pwr-tash: rgba(255, 255, 255, 0.3);
+
+		--pwr-ba-on: #dfd;/*'#e63926;*/
+
+		--pwr-led-off: #252b25;
+		--pwr-led-brd-off: #e66;
+		--pwr-led-bsh-off: rgba(0, 0, 0, 0.9);
+
+		--pwr-led-on: #4af626;
+		--pwr-led-bs-on-1: rgba(230,57,38,.4);
+		--pwr-led-bs-on-2: rgba(230,57,38,.4);
+		--pwr-led-bs-on-3: rgba(255,255,255,.6);
+	}
+	
+	.power-btn {
+		right: 2px;
+	}
+	.power-btn.active {
+		
+	}
+	
+	.power-btn .led {
+		background: radial-gradient(circle at 55% 35%, #ffaba6 0%, #e63926 55%, #8a180d 100%);
+		box-shadow: 
+			1px -1px 2px rgba(0, 0, 0, 0.3),
+			-1px 1px 5px var(--pwr-led-bs-on-3),
+			inset 0 -1px 2px var(--pwr-led-bsh-off)
+		;
+	}
+
+	.power-btn.active .led {
+		background: radial-gradient(circle at 55% 35%, #cfc 0%, #e63926 55%, #8a180d 100%);
+		box-shadow: 
+			1px -1px 2px rgba(0, 0, 0, 0.3),
+			-1px 1px 5px var(--pwr-led-bs-on-3),
+			inset 0 -1px 2px var(--pwr-led-bsh-off)
+		;
+	}
+
+	.power-btn:active, .power-btn.active, .power-btn.active:active {
+		box-shadow:
+			0 0px 5px var(--pwr-bash-1),
+			inset 0 3px 3px var(--pwr-bash-2)
+		;
+	}
+	.power-btn .txt {
+		text-shadow: 
+			1px -1px 2px rgba(0, 0, 0, 0.3),
+			-1px 1px 5px var(--pwr-led-bs-on-3)
+		;
+	}
+
+	.power-btn.active .txt {
+		text-shadow: 
+			1px -1px 1px rgba(0, 0, 0, 0.1),
+			-1px 1px 5px var(--pwr-led-bs-on-3)
+		;
+		background: var(--pwr-ba-on);
+		background-clip: text;
+		color: transparent;
+		text-fill-color: transparent;
+		-webkit-text-fill-color: transparent;
+		-moz-text-fill-color: transparent;
+		filter: drop-shadow(0 -1px 2px rgba(230,57,38,.6));
+	}
+}
+
+/*** / Power ON ***************************************************************/
+
+
+/*** Clear ON *****************************************************************/
+
+.power-btn.crt {
+	--pwr-clr-hov: #445;
+
+	--pwr-ba-on: #449;
+
+	--pwr-led-off: #25252b;
+	--pwr-led-brd-off: #0e0e11;
+	--pwr-led-bsh-off: rgba(0, 0, 0, 0.3);
+	
+	/*--pwr-led-on: #3a26d6;*/
+	--pwr-led-on: #3a26ff;
+	--pwr-led-bs-on-1: #4a26f6;
+	--pwr-led-bs-on-2: #4a26f6;
+	--pwr-led-bs-on-3: rgba(0, 0, 0, 0.4);  
+}
+
+.power-btn.crt {
+	right: 85px;
+}
+
+@media (prefers-color-scheme: light) {
+	.power-btn.crt {
+		--pwr-clr-hov: #fef;
+
+		--pwr-ba-on: #fdf;
+		
+		--pwr-led-off: #25252b;
+		--pwr-led-brd-off: #966;
+		--pwr-led-bsh-off: rgba(0, 0, 0, 0.3);
+
+		/*--pwr-led-on: #4a26f6;*/
+		--pwr-led-on: #4a26ff;
+		--pwr-led-bs-on-1: rgba(194,57,128,.4);
+		--pwr-led-bs-on-2: rgba(194,57,128,.4);
+		--pwr-led-bs-on-3: rgba(255,255,255,.6);
+	}
+	
+	.power-btn.crt .led {
+		background: radial-gradient(circle at 55% 35%, #a6ab96 0%, #363996 55%, #8a180d 100%);
+	}
+
+	.power-btn.crt.active .led {
+		background: radial-gradient(circle at 55% 35%, #ccf 0%, #263996 55%, #8a180d 100%);
+	}
+
+	.power-btn.crt.active .txt {
+		filter: drop-shadow(0 -1px 2px rgba(200,57,128,.6));
+	}
+}
+
+/*** / Clear ON ***************************************************************/
+
+/*** Keyboard *****************************************************************/
+
+.wshell-kbd {
+	position: absolute;
+	bottom: 0;
+	/*display: none;*/
+}
+.power-btn.key {
+	transition: opacity .3s ease-in-out, transform .2s ease-in-out;
+	visibility: hidden;
+	opacity: 0;
+	width: 50px;
+	right: auto;
+	left : 0;
+	/*transform: translateY(-100%);*/
+}
+.power-btn.key.btm {
+	bottom: -55px;
+}
+.power-btn.key:active, .power-btn.key.active:active {
+	color: var(--pwr-ba-on);
+}
+.power-btn.key, .power-btn.key .txt {
+	-webkit-user-select: none;
+	-webkit-touch-callout: none;
+	touch-action: none;
+	user-select: none;
+}
+
+.power-btn.key1 { left: 1px; }
+.power-btn.key2 { left: 60px; }
+.power-btn.key3 { left: 150px; }
+.power-btn.key4 { left: 210px; }
+.power-btn.key5 { left: 270px; }
+
+.wshell-kbd.virt {
+/* broken in mobile version :( */
+/*	position: fixed;
+	left: 0;
+	right: 0;
+	top: var(--keyboard-top);
+	z-index: 999;*/
+}
+@media (prefers-color-scheme: light) {
+	.power-btn.key {
+		--pwr-clr: #efe;
+	}
+	.power-btn.key .txt {
+		color: #555;
+	}
+}
+@media (pointer: coarse) {
+	div.terminal.power .wshell-kbd {
+		/*display: block;*/
+	}
+	div.terminal.power .power-btn.key {
+		opacity: 1;
+		visibility: visible;
+		/*transform: translateY(0%);*/
+	}
+}
+@media (max-width: 640px), (max-height: 640px) {
+	.wshell-kbd {
+		display: none;
+		/*top: -28px;*/
+		/*bottom: auto;*/
+	}
+	.power-btn.key3 { left: 120px; }
+	.power-btn.key4 { left: 180px; }
+	.power-btn.key5 { left: 240px; }
+}
+@media (max-height: 640px) and (min-width: 641px) {
+	.power-btn.key3 { left: 150px; }
+	.power-btn.key4 { left: 210px; }
+	.power-btn.key5 { left: 270px; }
+}
+@media (max-width: 460px) {
+	.wshell-kbd {
+
+	}
+	.power-btn.key3,
+	.power-btn.key4,
+	.power-btn.key5 {
+		display: none;
+	}
+}
+
+
+/*** / Keyboard ***************************************************************/
