@@ -1,5 +1,7 @@
 # Contributing Guidelines
 
+![100% Human Written](https://img.shields.io/badge/Code-100%25_Human_Written-2ea44f?style=flat-square)
+
 Thank you for your interest in contributing to this project! Before submitting any changes, please review the following guidelines.
 
 ## No-AI Policy
