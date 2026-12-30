@@ -24,10 +24,7 @@ Registry.put ( class Runner
 	{
 		const pid = this.getPid();
 		
-		// обработка wraper здесь
-		// объединяем сигнал signal с wrapper, если нужно ... или блять что как вообще блять блять блять...
-		
-		
+		// todo: wrapper processing
 		//wrapper (command) => wrap all (terminal resolve reject buff flush signal)
 		
 		this.queue[ pid ] =
